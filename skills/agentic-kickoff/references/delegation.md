@@ -10,7 +10,7 @@ Neither document creates a runtime or grants permissions beyond the host's rules
 
 ## Collect the policy
 
-During working-agreement topic 12, read existing policy and ask only for missing
+During the working-agreement topic (Phase 1 topic 11), read existing policy and ask only for missing
 choices, one topic per turn. Record the answers in `DELEGATION_POLICY`:
 
 1. **Activation:** one primary agent only, or bounded optional delegation?

@@ -97,7 +97,7 @@ spec with a description of the code just to make them agree.
 
 ## Kickoff interview additions
 
-During topic 13, confirm one topic per turn:
+During the specifications topic (Phase 1 topic 12), confirm one topic per turn:
 
 1. Profile: no specs, plain Markdown, or OpenSpec + Backlog. Recommend the hybrid
    when the user asks for SDD, structured specs or lighter OpenSpec task handling.

@@ -48,12 +48,14 @@ Templates may use only the placeholders below.
 | `{{INITIAL_PATH_INVENTORY}}` | Paths present before setup | kickoff/adoption brief |
 | `{{SELECTED_OUTPUTS}}` | Exact approved outputs and checksums; adoption also records create/update and preimages | kickoff/adoption brief |
 | `{{PROBLEM}}` | Problem, motivation, timing and cost of inaction | brief, Manifesto |
-| `{{USERS_AND_JOBS}}` | Primary/secondary users and their jobs | brief, Manifesto |
+| `{{DELIVERY_MODE}}` | Approved project stage (PoC/Prototype, MVP, Production), proportional verification rigor, fast-path override and estimation posture | kickoff brief, Agent Guide |
+| `{{USERS_AND_JOBS}}` | Primary/secondary users, concrete usage scenarios, jobs and expectation check | brief, Manifesto |
 | `{{PRIORITY_RULE}}` | Approved tie-break rule | brief, Manifesto |
 | `{{CORE_LOOP}}` | Repeating 3-7 actor-owned steps | brief, Manifesto |
 | `{{SURFACES}}` | Multiple interfaces in approved priority order | brief, Manifesto |
+| `{{SOLUTION_TRADEOFFS}}` | Explored candidate approaches, chosen direction, explicit trade-offs and revisit triggers | brief, Manifesto |
 | `{{DESIGN_PRINCIPLES}}` | Project-specific trade-off rules | brief, Manifesto |
-| `{{BOUNDARIES}}` | Non-goals, exclusions and unsupported modes | brief, Manifesto |
+| `{{BOUNDARIES}}` | Non-goals and boundaries, separated into hard invariants and revisable current-stage guardrails | brief, Manifesto |
 | `{{RISKS}}` | Accepted risks with mitigation or revisit trigger | brief, Manifesto |
 | `{{ARCHITECTURE_TRUTH}}` | Owner of covered and uncovered architecture behavior | Manifesto |
 | `{{PLAN_PURPOSE}}` | Brief summary of the approved audience, need and motivation | masterplan |
@@ -61,9 +63,9 @@ Templates may use only the placeholders below.
 | `{{PLANNING_ASSUMPTIONS}}` | What the plan relies on, including verified results only when they change a forward-looking premise | brief, masterplan |
 | `{{DIRECTION_QUESTIONS}}` | Only open decisions that could change the direction; who decides and what hinges on the answer, when known | masterplan |
 | `{{WORKPLAN_SETTINGS}}` | JSON containing approved project name, introduction, paths and board-status meanings; see workplan setup | brief, workplan generator |
-| `{{GOALS}}` | Ordered measurable outcomes | brief, masterplan |
-| `{{SUCCESS_CRITERIA}}` | Review and pivot signals | brief, masterplan |
-| `{{CONSTRAINTS}}` | Fixed stack and operating constraints | brief, masterplan |
+| `{{GOALS}}` | Ultimate objective (north star), immediate horizon and ordered measurable outcomes | brief, masterplan |
+| `{{SUCCESS_CRITERIA}}` | Observable success and pivot signals | brief, masterplan |
+| `{{CONSTRAINTS}}` | Fixed constraints separated from revisable initial defaults, stack and known commands | brief, masterplan |
 | `{{ROADMAP}}` | Ordered outcomes/epics, not task-level status | kickoff brief, masterplan |
 | `{{GLOSSARY}}` | Domain terms and winning definitions | brief, masterplan |
 | `{{OPEN_QUESTIONS}}` | Deferred questions with context and durable owner | temporary briefs and task tree |
@@ -141,10 +143,10 @@ block inside role contracts only when that workflow is selected too.
 
 | Fact | Owner |
 | --- | --- |
-| Purpose, users, priority, core loop, principles, boundaries and risks | `MANIFESTO.md` |
-| Goals, success criteria, constraints, major milestones, planning assumptions, glossary and direction-changing decisions | `.backlog/masterplan/MASTERPLAN.md`; summarize purpose, audience and boundaries from the constitution |
-| Proposals, executable work, status, dependencies, effort, blockers and actual evidence | Backlog tasks/drafts through the CLI; `WORKPLAN.md` is their generated reading view |
-| Working, review and Git agreements | `AGENTS.md` |
+| Purpose, users, real usage, priority, core loop, solution approach & trade-offs, principles, hard invariants vs. revisable guardrails, amendment rule and risks | `MANIFESTO.md` |
+| Final objectives, first horizon, success signals, fixed constraints vs. initial defaults, major milestones, planning assumptions, glossary and direction-changing decisions | `.backlog/masterplan/MASTERPLAN.md`; summarize purpose, audience and boundaries from the constitution |
+| Proposals, executable work, status, dependencies, blockers, actual evidence and any explicitly requested effort | Backlog tasks/drafts through the CLI; `WORKPLAN.md` is their generated reading view |
+| Delivery mode, fast-path override, constraint-challenge rule, estimation policy, working, review and Git agreements | `AGENTS.md` |
 | Approved delegation policy and required/advisory review choices | applicable project agent guide |
 | Role responsibilities, handoff and review-result contracts | `docs/agent-roles.md`, when selected |
 | Project-wide coding rules | `docs/coding-standards.md`, when created |

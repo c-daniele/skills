@@ -8,14 +8,17 @@ Structure is loosely inspired by [mattpocock/skills](https://github.com/mattpoco
 
 | Skill | What it does |
 | --- | --- |
-| [agentic-kickoff](skills/agentic-kickoff/SKILL.md) | Kick off greenfield projects or adopt SDD in brownfield repositories: project context, agent agreement, optional OpenSpec specifications, explicit roles with optional independent review, and Backlog.md as the sole task board. |
+| [agentic-kickoff](skills/agentic-kickoff/SKILL.md) | Kick off greenfield projects or adopt SDD in brownfield repositories: adaptive delivery-mode scoping (PoC/MVP/Production), solution-space & trade-off challenge, living manifesto, masterplan, generated workplan without unsolicited estimates, optional OpenSpec specifications, explicit roles and Backlog.md as the sole task board. |
 | [live-testing](skills/live-testing/SKILL.md) | Collaborate on live tests with Playwright, answer UI questions, and collect feedback in a persistent scratchbook. Create new tasks only after explicit final approval; do not implement changes. |
 
 ### Agentic kickoff profiles
 
-- Every new kickoff includes a masterplan for direction and a root `WORKPLAN.md`
-  for daily progress, generated from Backlog.md even when no tasks exist.
-  Plain Markdown specifications are optional.
+- Every new kickoff calibrates interview depth and workflow rigor to the
+  project stage (PoC/Prototype, MVP, or Production), challenges solution-space
+  trade-offs, produces a living manifesto with explicit amendment rules, a
+  masterplan for direction and a root `WORKPLAN.md` for daily progress (with
+  effort hidden unless explicitly requested). Plain Markdown specifications are
+  optional.
 - [OpenSpec + Backlog](skills/agentic-kickoff/references/spec-driven-workflow.md):
   direct tasks for contract-preserving work, lean behavior specs, and a design
   artifact only when technical decisions need it.

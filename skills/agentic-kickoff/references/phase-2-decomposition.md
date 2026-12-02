@@ -21,6 +21,8 @@ validate its project identity against the board and any existing identity owner.
 - Every top-level task, epic and child needs at least one independently testable
   acceptance criterion before approval.
 - Never create tasks from an unapproved tree.
+- Do not add unsolicited effort, execution-time or development-cost estimates to
+  tasks or proposals unless the user explicitly asks for them.
 - Follow the guide's delegation policy. Scoping/planning stay with the primary
   by default; an explicitly authorized planner may return a bounded proposal,
   and a reviewer may check criterion/scenario coverage. The primary retains
@@ -68,9 +70,9 @@ Cover one topic per message until the workstream is specific to this project:
    authorized?
 7. **Verification** - what objective evidence proves the outcome?
 8. **Dependencies and ordering** - what must precede it and what can run in
-   parallel? What decision or input is missing and who can provide it? What
-   active effort is expected, in person-hours, excluding calendar waits? Leave
-   an unknown estimate as “Not estimated yet”.
+   parallel? What decision or input is missing and who can provide it? Do not
+   ask for or invent effort, execution-time or development-cost estimates unless
+   the user explicitly requests them.
 9. **Out of scope** - what belongs to another task or later outcome?
 
 ## Step 3 - Propose the complete task tree
@@ -78,9 +80,10 @@ Cover one topic per message until the workstream is specific to this project:
 Read the active board's allowed values from `backlog task create --help`. For
 **every task, including epic parents**, present:
 
-- plain-language action title and one-line outcome; approved effort range when
-  known and any `Waiting for:` condition/owner in the description, following
-  [the workplan record conventions](workplan.md);
+- plain-language action title and one-line outcome; any `Waiting for:`
+  condition/owner in the description, following
+  [the workplan record conventions](workplan.md). Omit effort, execution-time
+  and cost estimates unless explicitly requested by the user;
 - description explaining the user or project need;
 - one or more testable, independent acceptance criteria;
 - one type, priority and initial status from that board's configured values. The

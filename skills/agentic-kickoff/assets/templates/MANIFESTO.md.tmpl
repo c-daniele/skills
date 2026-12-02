@@ -2,16 +2,16 @@
 
 {{ONE_LINER}}
 
-This document is the project's constitution. Product and architecture choices
-must respect its purpose, priorities, principles and boundaries. If another
-project document conflicts with this Manifesto, resolve the conflict rather
-than creating another source of truth.
+This document is the project's living constitution. Product and architecture
+choices align with its purpose, priorities, trade-offs and boundaries. If
+another project document conflicts with this Manifesto, resolve the conflict
+rather than creating another source of truth.
 
 ## Problem and motivation
 
 {{PROBLEM}}
 
-## Users and jobs
+## Users, real usage and jobs
 
 {{USERS_AND_JOBS}}
 
@@ -29,6 +29,10 @@ The approved interfaces, in priority order, are:
 {{SURFACES}}
 <!-- END: surfaces -->
 
+## Solution approach and trade-offs
+
+{{SOLUTION_TRADEOFFS}}
+
 ## Design principles
 
 {{DESIGN_PRINCIPLES}}
@@ -41,17 +45,31 @@ The approved interfaces, in priority order, are:
 
 {{RISKS}}
 
+## Challenging and revising this Manifesto
+
+This constitution guides decisions; it is not immutable dogma. Distinguish
+**hard invariants** (non-negotiable legal, safety, privacy or core identity
+rules) from **revisable guardrails** (initial defaults, cost/model/tooling
+preferences, or current-stage exclusions).
+
+Whenever a recorded principle, guardrail or boundary starts forcing a clearly
+suboptimal solution or working against the project's real goals, pause and
+challenge it: name the friction, explain what workaround it would force, and
+propose amending this Manifesto rather than silently working around it. Changes
+to this document still require explicit user approval.
+
 ## Sources of truth
 
 | Concern | Owner |
 | --- | --- |
-| Constitution and boundaries | This Manifesto |
+| Living constitution, trade-offs and boundaries | This Manifesto |
 | Observable behavior and design context | {{ARCHITECTURE_TRUTH}} |
-| Goals, planning assumptions and milestones | [Masterplan](.backlog/masterplan/MASTERPLAN.md) |
+| Goals, constraints, defaults and milestones | [Masterplan](.backlog/masterplan/MASTERPLAN.md) |
 | Work, status and verification evidence | Backlog records; read the [workplan](WORKPLAN.md) for a summary |
 
 If two places claim the same fact, keep the designated owner and replace the
 duplicate with a link.
 
-<!-- guidance: preserve approved wording. Keep applicable conditional content,
-remove all rendering comments, and link instead of duplicating rules. -->
+<!-- guidance: preserve approved wording. Distinguish hard invariants from
+revisable guardrails in boundaries. Keep applicable conditional content, remove
+all rendering comments, and link instead of duplicating rules. -->

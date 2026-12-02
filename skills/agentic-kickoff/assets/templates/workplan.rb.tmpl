@@ -47,7 +47,7 @@ def read_record(file, store)
     stored: %w[completed archive/tasks].include?(store), dependencies: Array(data['dependencies']),
     parent: data['parent_task_id'], ordinal: data['ordinal'] || Float::INFINITY, priority: data['priority'],
     date: (data['updated_date'] || data['created_date']).to_s,
-    effort: field(body, 'DESCRIPTION', 'Effort').last || 'Not estimated yet',
+    effort: field(body, 'DESCRIPTION', 'Effort').last,
     waits: field(body, 'DESCRIPTION', 'Waiting for'),
     evidence: field(body, 'NOTES', 'Verified') + field(body, 'FINAL_SUMMARY', 'Verified') }
 end
@@ -134,20 +134,31 @@ def render
   end
   done = rows.count { |r| r[:kind] == 'done' }
   out << "\n#{done} marked complete in Backlog. Completion status alone does not verify a result." if done.positive?
-  out += ['', '## Work ahead', '', 'Effort is measured in person-hours: one person working for one hour. It excludes waiting time and does not predict a finish date.', '']
+  show_effort = open.any? { |r| r[:effort] }
+  out += ['', '## Work ahead', '']
+  if show_effort
+    out += ['Effort values appear only where explicitly requested and recorded on a task; they exclude waiting time and do not predict a finish date.', '']
+  end
   if open.empty?
     out << 'No open activities.'
   else
     headings = { 'active' => 'In progress', 'ready' => 'Ready to start', 'waiting' => 'Waiting',
                  'proposal' => 'Proposed', 'inactive' => 'Set aside', 'unmapped' => 'Needs clarification' }
-    table = ['| Action | State | Active effort | What matters next |', '| --- | --- | --- | --- |']
+    table = if show_effort
+              ['| Action | State | Active effort | What matters next |', '| --- | --- | --- | --- |']
+            else
+              ['| Action | State | What matters next |', '| --- | --- | --- |']
+            end
     out.concat(table)
     overflow = []
     headings.each do |kind, heading|
       groups[kind].each_with_index do |r, i|
         status = text(r[:status])
         state = heading.casecmp(status).zero? ? status : "#{heading} (#{status})"
-        (i < 2 ? out : overflow) << "| #{action(r)} | #{state} | #{text(r[:effort])} | #{r[:reason]} |"
+        cells = [action(r), state]
+        cells << (r[:effort] ? text(r[:effort]) : '—') if show_effort
+        cells << r[:reason]
+        (i < 2 ? out : overflow) << "| #{cells.join(' | ')} |"
       end
     end
     out += ['', "<details><summary>#{overflow.size} more activities</summary>", '', *table, *overflow, '', '</details>'] unless overflow.empty?

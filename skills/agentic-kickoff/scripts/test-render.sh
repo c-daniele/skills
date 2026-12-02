@@ -24,11 +24,13 @@ replace_placeholders() {
         -e 's/\{\{PROJECT_SLUG\}\}/loan-desk/g' \
         -e 's/\{\{ONE_LINER\}\}/Loan Desk helps librarians lend equipment and record its return./g' \
         -e 's/\{\{PROBLEM\}\}/Reconciling paper slips delays answers at the lending desk./g' \
+        -e 's/\{\{DELIVERY_MODE\}\}/PoC \/ Prototype (Agile): prioritize speed and learning, run targeted smoke checks, and execute direct user tweaks without extra task ceremony./g' \
         -e 's/\{\{USERS_AND_JOBS\}\}/Desk librarians issue equipment and record returns./g' \
         -e 's/\{\{PRIORITY_RULE\}\}/the desk librarian’s ability to find a borrower comes first./g' \
         -e 's/\{\{CORE_LOOP\}\}/A librarian records the loan, finds it when the item comes back, and records the return./g' \
+        -e 's/\{\{SOLUTION_TRADEOFFS\}\}/Selected a thin local web desk tool over a full catalog suite to ship a working trial fast; revisit if multiple branches adopt it./g' \
         -e 's/\{\{DESIGN_PRINCIPLES\}\}/Keep borrower names visible only at the staffed desk./g' \
-        -e 's/\{\{BOUNDARIES\}\}/Limit the trial to one desk. Do not collect fines./g' \
+        -e 's/\{\{BOUNDARIES\}\}/Hard invariant: do not collect fines. Revisable guardrail: limit the trial to one desk./g' \
         -e 's/\{\{RISKS\}\}/If a librarian cannot identify the borrower, pause the trial and review the record./g' \
         -e 's/\{\{WORKING_AGREEMENT\}\}/Create a task for work affecting a loan or return. Reserve To Do for approved items; keep proposals in drafts./g' \
         -e 's/\{\{REVIEW_POLICY\}\}/Ask the head librarian to review changes to borrower access before implementation./g' \
@@ -163,6 +165,14 @@ render_scenario() {
     replace_literal "${root}/.backlog/brainstorming/KICKOFF-BRIEF.md" value-WORKPLAN_SETTINGS "$settings"
     (cd "$root" && ruby scripts/workplan.rb --stdout > WORKPLAN.md && ruby scripts/workplan.rb --check)
     grep -q 'No executable work has been defined yet' "${root}/WORKPLAN.md" || fail "${name}: empty board misrepresented"
+    if grep -qE 'Active effort|person-hours|Not estimated yet' "${root}/WORKPLAN.md"; then
+        fail "${name}: unsolicited effort text appeared on an unestimated board"
+    fi
+    grep -qF '## Challenging and revising this Manifesto' "${root}/MANIFESTO.md" || fail "${name}: Manifesto missing amendment guidance"
+    grep -qF '## Solution approach and trade-offs' "${root}/MANIFESTO.md" || fail "${name}: Manifesto missing solution trade-offs section"
+    grep -qF '## Delivery mode and working agreement' "${root}/AGENTS.md" || fail "${name}: guide missing delivery mode section"
+    grep -qF '## Challenging constraints and direction' "${root}/AGENTS.md" || fail "${name}: guide missing constraint-challenge section"
+    grep -qF 'No unsolicited estimates' "${root}/AGENTS.md" || fail "${name}: guide missing no-unsolicited-estimates rule"
     grep -qF '](WORKPLAN.md)' "${root}/AGENTS.md" || fail "${name}: guide lost workplan link"
     grep -qF '](.backlog/masterplan/MASTERPLAN.md)' "${root}/AGENTS.md" || fail "${name}: guide lost masterplan link"
     grep -qF '](../../WORKPLAN.md)' "${root}/.backlog/masterplan/MASTERPLAN.md" || fail "${name}: masterplan lost workplan link"

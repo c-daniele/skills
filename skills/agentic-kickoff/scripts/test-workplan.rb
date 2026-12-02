@@ -106,7 +106,7 @@ Dir.mktmpdir('kickoff-plans-') do |tmp|
     # adopt the single existing match; the second pass must use its recorded ID.
     title = 'Try the return form with a librarian'
     ac = 'A librarian can record a sample return.'
-    desc = "Try a return at the lending desk.\nEffort: 2–4 hours"
+    desc = 'Try a return at the lending desk.'
     journal = '.backlog/brainstorming/2026-01-01.Decomposition/TASK-TREE.md'
     FileUtils.mkdir_p(File.dirname(journal))
     start = Time.now.utc.strftime('%Y-%m-%dT%H:%M:00Z') # older CLI records minute precision
@@ -123,15 +123,23 @@ Dir.mktmpdir('kickoff-plans-') do |tmp|
     assert(tasks.map { |t| t['id'] } == [File.readlines(journal).last.strip], 'Duplicate task on resume')
     run('ruby', GENERATOR, '--check', ok: false)
     record('task', 'create', 'Prepare a paper sign', '--status', 'Done', '--ac', 'The desk has a sign.', '--plain')
-    assert(refresh.include?('No checks have a reported result here yet.'), 'Status was presented as verification')
-    record('task', 'edit', id, '--notes', 'Verified: A librarian found the sample loan by item number.', '--plain')
+    no_effort_page = refresh
+    assert(no_effort_page.include?('No checks have a reported result here yet.'), 'Status was presented as verification')
+    assert(no_effort_page.include?('| Action | State | What matters next |'), 'Default table should omit Active effort column')
+    assert(!no_effort_page.match?(/Active effort|person-hours|Not estimated yet/), 'Unsolicited effort text appeared when no task has Effort:')
+
+    # When the user explicitly requests effort on open tasks, show the column opt-in
+    # and use a dash rather than nagging on unestimated rows.
+    record('task', 'edit', id, '-d', "Try a return at the lending desk.\nEffort: 2–4 hours", '--notes', 'Verified: A librarian found the sample loan by item number.', '--plain')
     record('task', 'create', 'Publish the return instructions', '--status', 'To Do', '--depends-on', id, '--plain')
     record('task', 'create', 'Check the desk signs', '--status', 'To Do', '-d', 'Effort: 1 hour', '--plain')
     record('draft', 'create', 'Send return reminders', '-d', 'Waiting for: The head librarian must choose when to send the reminder.')
     record('task', 'create', 'Offer after-hours returns', '--status', 'To Do', '--labels', 'proposal', '--plain')
     page = refresh
+    assert(page.include?('| Action | State | Active effort | What matters next |'), 'Opt-in Active effort column missing')
+    assert(!page.include?('Not estimated yet'), 'Unestimated rows should not nag')
     row(page, title, 'In Progress', '2–4 hours')
-    row(page, 'Publish the return instructions', 'Waiting (To Do)', "Wait for: #{title}", 'Not estimated yet')
+    row(page, 'Publish the return instructions', 'Waiting (To Do)', "Wait for: #{title}", '| — |')
     row(page, 'Send return reminders', 'Proposed (Draft)', 'head librarian')
     row(page, 'Offer after-hours returns', 'Proposed (To Do)', 'approval')
     row(page, 'Check the desk signs', 'Ready to start (To Do)', '1 hour')
@@ -146,6 +154,13 @@ Dir.mktmpdir('kickoff-plans-') do |tmp|
     row(page, 'Offer after-hours returns', 'Proposed (To Do)')
     assert(page.include?('A librarian recorded a sample return without help.'), 'Closure evidence stale')
     assert(File.binread(MASTER) == approved_master, 'A record update changed project direction')
+
+    # Once no remaining open task carries an Effort: field, the column hides again.
+    signs_id = tasks.find { |t| t['title'] == 'Check the desk signs' }.fetch('id')
+    record('task', 'edit', signs_id, '--status', 'Done', '--plain')
+    clean_page = refresh
+    assert(clean_page.include?('| Action | State | What matters next |') && !clean_page.include?('Active effort'), 'Active effort column should hide when no open task carries Effort:')
+
     File.open(VIEW, 'a') { |f| f.puts 'User question: which desk?' }
     run('ruby', GENERATOR, '--write', ok: false)
     assert(File.read(VIEW).end_with?("User question: which desk?\n"), 'Lost user edit on refresh')

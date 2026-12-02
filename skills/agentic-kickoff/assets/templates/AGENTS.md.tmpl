@@ -8,10 +8,12 @@
    For daily progress, open [the workplan](WORKPLAN.md).
 2. To change status or record evidence, update Backlog first, then regenerate
    the workplan. Run `backlog instructions overview` and inspect the relevant task.
-3. Before creating, executing or finalizing a task, read the matching Backlog
-   guide named by the overview.
-4. Keep changes within the approved task. Record unrelated discoveries as
-   proposed follow-up work instead of expanding scope silently.
+3. Before creating, executing or finalizing a tracked task, read the matching
+   Backlog guide named by the overview.
+4. For tracked Backlog tasks, keep changes focused on the task and record
+   unrelated discoveries as proposed follow-up work instead of expanding scope
+   silently. For direct user requests, follow the delivery mode and fast-path
+   rules below.
 
 The agent responsible for the records refreshes the shared view after each batch
 of changes and checks it before handoff. From the project root:
@@ -24,9 +26,39 @@ ruby scripts/workplan.rb --check
 Readers just open the Markdown file. Never hand-edit its rows. If the helper
 reports a conflicting edit, preserve it and reconcile with the author first.
 
-## Working agreement
+## Delivery mode and working agreement
+
+{{DELIVERY_MODE}}
 
 {{WORKING_AGREEMENT}}
+
+Match process rigor to the approved delivery mode above. Never invent
+unrequested process gates — such as mandatory full end-to-end test suites,
+formal end-user approval ceremonies, or multi-step task bureaucracy — when they
+were not approved in this agreement. When the user explicitly asks to apply or
+deploy a targeted change immediately, honor that speed preference directly; if a
+concrete destructive, security or irreversible risk exists, flag it briefly in
+one or two sentences rather than blocking on process dogma.
+
+**No unsolicited estimates:** do not add effort estimates (person-hours, days,
+story points), execution-time predictions or development-cost assumptions to
+tasks, proposals or plans unless the user explicitly asks for them.
+
+## Challenging constraints and direction
+
+`MANIFESTO.md` and the masterplan serve the project's real goals; they are not
+immutable dogma. Distinguish **hard invariants** from **revisable guardrails**
+and **initial defaults**. If a recorded constraint, boundary or principle starts
+forcing a clearly suboptimal solution or working against the user's actual
+objective:
+
+- Do not silently ignore the rule, and do not silently build a poor workaround
+  just to satisfy a stale constraint.
+- Pause and surface the friction concisely: name the conflicting rule, explain
+  how it hurts the goal or what workaround it would force, and propose concrete
+  options — including relaxing or amending `MANIFESTO.md` or the masterplan.
+- Proceed once the user decides whether to hold the constraint or revise the
+  document.
 
 ## Agent roles and delegation
 
@@ -59,11 +91,12 @@ Do not make unrelated “on sight” changes.
 
 - [`.backlog/masterplan/MASTERPLAN.md`](.backlog/masterplan/MASTERPLAN.md):
   what we are building, for whom, why, and how we will judge success.
-- [`WORKPLAN.md`](WORKPLAN.md): daily progress, verified results, next actions,
-  estimates and blockers, generated from the board.
+- [`WORKPLAN.md`](WORKPLAN.md): daily progress, verified results, next actions
+  and blockers, generated from the board.
 - Backlog tasks and drafts: the only records for actions, status, dependencies
   and evidence. Change them through the Backlog CLI.
-- [`MANIFESTO.md`](MANIFESTO.md): project constitution and boundaries.
+- [`MANIFESTO.md`](MANIFESTO.md): living project constitution, trade-offs and
+  boundaries.
 <!-- BEGIN: specs -->
 - [`docs/specs/`](docs/specs/README.md): normative behavior for the domains each
   approved spec explicitly covers.
@@ -89,26 +122,32 @@ Do not make unrelated “on sight” changes.
 
 ## Development workflow
 
+Apply this workflow to tracked Backlog tasks. For direct user requests covered
+by the fast-path or mechanical-change rules in the delivery mode above, act
+directly without creating unnecessary task ceremony.
+
 <!-- BEGIN: openspec -->
-Before activating work, follow [the specification workflow](docs/spec-workflow.md)
+Before activating tracked work, follow [the specification workflow](docs/spec-workflow.md)
 to select direct Backlog, `backlog-lean` or `backlog-design`. Behavior changes need
 approved change specs and linked Backlog tasks. OpenSpec artifact readiness or
 an empty task list is not completion evidence; use the workflow's Backlog
 completion check before archive. Backlog is the sole task/evidence owner.
 
 <!-- END: openspec -->
-1. **Orient:** open the workplan, then the linked record. Only an approved task
-   can start; the absence of dependencies does not authorize a proposal.
-2. **Activate:** set eligible work to the board's configured active status,
-   inspect current code and tests, then record the researched implementation
-   plan on the task. Read valid statuses from `backlog task edit --help`; do not
-   assume default names.
+1. **Orient:** open the workplan, then the linked record. For backlog-queued
+   work, only an approved task can start; the absence of dependencies does not
+   authorize a proposal.
+2. **Activate:** set eligible work to the board's configured active status and
+   inspect current code and tests. Record a concise implementation plan on the
+   task when the change is nontrivial. Read valid statuses from
+   `backlog task edit --help`; do not assume default names.
 3. **Explore:** keep disposable notes under
    `.backlog/brainstorming/YYYY-MM-DD.<IdeaTitle>/`.
 4. **Implement:** follow approved specifications and coding standards when they
    exist. Keep the change focused on the task.
-5. **Verify:** prove each acceptance criterion with objective evidence and run
-   the narrowest relevant checks before broader checks.
+5. **Verify:** match checks to the approved delivery mode and actual risk — run
+   the narrowest relevant check that proves the change works. Do not impose
+   unrequested end-to-end suites or end-user approval rituals.
 <!-- BEGIN: tests -->
 
     Approved project checks:
@@ -165,13 +204,16 @@ completion check before archive. Backlog is the sole task/evidence owner.
 Use an action or outcome as the title. Use the board's agreed statuses and
 dependency IDs. Keep unapproved ideas in drafts, a proposal status or under the
 `proposal` label until explicitly approved; do not promote them just for this view.
-In the description use `Effort:` for an estimate in active person-hours (ranges
-welcome, never calendar duration) and `Waiting for:` for a pending decision,
-input or approval and who can supply it, if known. Remove resolved waits through
-the CLI. With no estimate the view says “Not estimated yet”. In implementation
-notes or the final summary put `Verified:` on a line with the actual check and
-observed result, including limits or failures. Keep supporting detail on the
-record. A planned test, a checked box or a completion status alone is not evidence.
+Do not add `Effort:`, execution-time or development-cost estimates unless the
+user explicitly asks for them. Only when explicitly requested, put `Effort:` in
+the description (never calendar duration); the workplan hides the effort column
+unless an open record has one. Use `Waiting for:` for a pending decision, input
+or approval and who can supply it, if known, and remove resolved waits through
+the CLI. In implementation notes or the final summary put `Verified:` on a line
+with the actual check and observed result, including limits or failures. Keep
+supporting detail on the record. A planned test, a checked box or a completion
+status alone is not evidence.
 
 <!-- guidance: this is the approved working agreement. Do not insert generic
-workflow preferences that were not approved during kickoff. -->
+workflow preferences, restrictive gates or unsolicited estimates that were not
+approved during kickoff. -->

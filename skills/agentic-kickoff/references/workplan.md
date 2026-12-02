@@ -45,9 +45,12 @@ and shows the real status. Drafts, proposed tasks, approved work, waits and
 completed records are distinct. If no work has been defined, leave the board
 empty. Do not turn roadmap milestones or OpenSpec changes into placeholder tasks.
 
-- In the **description**, use `Effort: 2–4 hours` only for an agreed estimate of
-  active person-hours. If unknown, omit the line; the view prints “Not estimated
-  yet”. Do not convert waiting for approval into effort or invent a due date.
+- Do **not** add effort, execution-time or development-cost estimates to tasks
+  unless the user explicitly asks for them. Only when explicitly requested, put
+  `Effort: <value>` in the **description** (never convert waiting time into
+  effort or invent a due date). The workplan omits the `Active effort` column
+  by default and shows it only when at least one open record carries an
+  explicit `Effort:` line.
 - Record task dependencies with Backlog's dependency field. For other holds,
   add a one-line `Waiting for:` per missing input, naming the responsible party
   if known. Example: `Waiting for: The service owner must approve the spending
@@ -59,7 +62,7 @@ empty. Do not turn roadmap milestones or OpenSpec changes into placeholder tasks
 - On adoption inspect the actual descriptions, approval conventions and evidence
   before proposing a view. If the board already records these facts differently,
   adapt the reader to those fields or agree a targeted CLI update to the records.
-  Do not show existing work as approved, unestimated or unverified merely because
+  Do not show existing work as approved or unverified merely because
   its project uses different words.
 - The view shows the next active/approved action in board order, names pending
   prerequisites and shows when independent actions can overlap. This describes

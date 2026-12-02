@@ -1,11 +1,11 @@
 ---
 name: agentic-kickoff
-description: "Bootstrap or resume a greenfield project kickoff, or adopt a specification workflow in an existing repository. Use when the user asks to scope a project, write its initial masterplan, prepare it for coding agents, resume a kickoff or introduce OpenSpec with Backlog.md. A new kickoff produces a masterplan for direction, a generated workplan for daily progress and an agent agreement. Supports documents-only completion, optional task decomposition, plain specs or OpenSpec + Backlog, incremental brownfield baselines and optional independent review. Not for ordinary implementation tasks."
+description: "Bootstrap or resume a greenfield project kickoff, or adopt a specification workflow in an existing repository. Use when the user asks to scope a project, write its initial masterplan, prepare it for coding agents, resume a kickoff or introduce OpenSpec with Backlog.md. Calibrates interview depth and workflow rigor to project stage (PoC/Prototype, MVP, Production), explores solution space and trade-offs, produces a living constitution (manifesto), masterplan, generated workplan and agent agreement, and avoids unsolicited effort/time estimates. Supports documents-only completion, optional task decomposition, plain specs or OpenSpec + Backlog, incremental brownfield baselines and optional independent review. Not for ordinary implementation tasks."
 license: Apache-2.0
 compatibility: "Runtime requires Bash and Backlog.md >=1.50.1 and <2.0.0. Generating/checking the workplan requires Ruby >=2.6 (standard library); reading it requires only Markdown. Optional hybrid profile: OpenSpec project-local schemas (tested with 1.4.0). Git is optional. Installing CLIs requires a supported Node.js LTS release and npm. Writes only inside the target project directory."
 metadata:
   author: sch
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Agentic Kickoff
@@ -33,11 +33,11 @@ skill installs the working agreement; ordinary execution follows that agreement.
 
 | Artifact | Purpose |
 | --- | --- |
-| `MANIFESTO.md` | Project constitution; wins on conflict with any other document. |
-| `.backlog/masterplan/MASTERPLAN.md` | Direction: product, audience, goals, success criteria, scope, constraints, milestones, planning assumptions and open decisions. |
+| `MANIFESTO.md` | Living project constitution: purpose, usage, trade-offs, hard invariants vs. revisable guardrails, and how to challenge or amend it. |
+| `.backlog/masterplan/MASTERPLAN.md` | Direction: product, audience, final objectives, first horizon, success signals, scope, fixed constraints vs. defaults, milestones, planning assumptions and open decisions. |
 | `WORKPLAN.md` | Daily progress, verified results and next actions. A generated one-page reading view of Backlog in every new project, even with zero tasks. |
 | `scripts/workplan.rb` | Project-local generator and freshness check for the agent maintaining the records. |
-| `AGENTS.md` | Agent entry point and working agreement. |
+| `AGENTS.md` | Agent entry point, delivery mode, fast-path rules, constraint-challenge policy and working agreement. |
 | `docs/agent-roles.md` | Optional role contracts, bounded delegation and review-result handling. |
 | `docs/coding-standards.md` | Per-language rules, when the user wants them now. |
 | `.backlog/` | Backlog.md board: tasks, docs (journal), decisions. |
@@ -86,6 +86,19 @@ owners instead of assuming the greenfield `.backlog/` layout.
     limit before the first paid test” to “Clear the budget gate”. Task closure
     changes the masterplan only if a goal, constraint, scope boundary or planning
     assumption changes. Task queues, evidence and change history belong in Backlog.
+13. **Challenge before locking; never inject unrequested restrictions.** Do not
+    preemptively propose or write restrictive caps (such as token budgets,
+    model/context-window restrictions, banned services or unrequested test/approval
+    gates). Stress-test every proposed boundary or constraint for downstream cost,
+    classify it as a **hard invariant** or a **revisable guardrail**, and ensure
+    both `MANIFESTO.md` and `AGENTS.md` instruct agents to challenge and amend
+    constraints when they force suboptimal solutions.
+14. **Calibrate rigor to delivery mode; no unsolicited estimates.** Establish
+    the project stage early (e.g., PoC/Prototype, MVP, Production) and adapt
+    interview depth, verification rigor and fast-path rules accordingly. Never
+    add effort estimates (person-hours, days, story points), execution-time
+    predictions or development-cost assumptions unless the user explicitly asks
+    for them.
 
 ## Roles and optional delegation
 
@@ -178,8 +191,10 @@ target project once a board exists.
 
 Read [references/phase-1-scoping.md](references/phase-1-scoping.md) and work its
 coverage checklist **one topic per message**, in order, beginning with topic 2
-because identity was approved in Phase 0. Challenge vague answers before moving
-on, and propose non-goals and risks the user may not have considered.
+because identity was approved in Phase 0. Establish the delivery mode early so
+interview depth adapts to the project stage, push hard on concrete usage, final
+objectives, solution-space alternatives and trade-offs, challenge vague answers
+and stress-test proposed boundaries before locking them in.
 
 Capture each answer in the existing
 `.backlog/brainstorming/<YYYY-MM-DD>.Kickoff/KICKOFF-BRIEF.md`. This is resumable
@@ -244,7 +259,8 @@ Read [references/phase-2-decomposition.md](references/phase-2-decomposition.md).
 In the hybrid profile, start from the next approved change and its scenarios;
 otherwise confirm the epic list from the masterplan roadmap. Interview unresolved
 scope one topic per message. Emit a proposed task tree (plain-language actions,
-outcomes, criteria, dependencies, blockers, active effort when known and spec references) and wait for
+outcomes, criteria, dependencies, blockers and spec references; omit effort,
+time or cost estimates unless explicitly requested) and wait for
 approval before creating anything.
 
 For brownfield adoption, substitute the discovered board directory in all paths
@@ -298,7 +314,8 @@ brownfield owner. A deferred question without a temporary choice needs no guess.
 6. When the view is selected, run its `--check` from the project root. In new
    projects confirm both plans introduce the product and users, link to each
    other, and the guide directs readers to each. Check the view against
-   actual records for authorization, waits, estimates and evidence; zero tasks
+   actual records for authorization, waits, evidence and any explicitly
+   requested estimates; zero tasks
    must not create executable work. If records changed after approval, keep the
    brief and seek approval for the changed snapshot; do not regenerate staged bytes.
 7. Confirm every populated kickoff-brief section has its durable owner, then
